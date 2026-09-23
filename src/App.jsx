@@ -1,18 +1,73 @@
-import { useState } from "react";
-
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   CheckCircle,
   Menu,
   X,
+  Sparkles,
+  CloudCog,
+  SearchCheck,
+  Code2,
 } from "lucide-react";
 
 import "./App.css";
 import FeaturedProducts from "./components/FeaturedProducts";
+import HeroBanner from "./components/HeroBanner";
+import BlogPage from "./components/BlogPage";
 
+const consultingServices = [
+  {
+    id: "ai-consulting",
+    icon: Sparkles,
+    title: "AI & Technology Consulting",
+    description:
+      "Turn an AI idea into a practical architecture, implementation plan and technical roadmap.",
+  },
+  {
+    id: "net-azure",
+    icon: CloudCog,
+    title: ".NET & Azure Architecture",
+    description:
+      "Review APIs, cloud infrastructure, microservices, security and deployment architecture.",
+  },
+  {
+    id: "architecture-review",
+    icon: SearchCheck,
+    title: "Architecture Review",
+    description:
+      "Identify scalability, reliability and maintainability improvements before they become expensive problems.",
+  },
+  {
+    id: "code-review",
+    icon: Code2,
+    title: "Code & Solution Review",
+    description:
+      "Independent technical feedback for important systems, implementation decisions and software designs.",
+  },
+];
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState("home");
+
+  const openBlog = () => {
+  setCurrentPage("blog");
+  setMenuOpen(false);
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+};
+
+const openHome = () => {
+  setCurrentPage("home");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+};
 
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({
@@ -36,22 +91,22 @@ function App() {
 
           {/* BRAND */}
 
-<div className="brand">
-  <div className="brand-mark">
-    <span>A</span>
-    <i />
-  </div>
+          <div className="brand">
+            <div className="brand-mark">
+              <span>A</span>
+              <i />
+            </div>
 
-  <div className="brand-content">
-    <span className="brand-name">
-      AI<span>Solu</span>Soft
-    </span>
+            <div className="brand-content">
+              <span className="brand-name">
+                AI<span>Solu</span>Soft
+              </span>
 
-    <span className="brand-tagline">
-      AI That Solves. Software That Scales.
-    </span>
-  </div>
-</div>
+              <span className="brand-tagline">
+                AI That Solves. Software That Scales.
+              </span>
+            </div>
+          </div>
 
 
           {/* DESKTOP NAVIGATION */}
@@ -81,7 +136,9 @@ function App() {
             >
               Architecture
             </button>
-
+          <button onClick={openBlog}>
+            Blog
+          </button>
             <button
               onClick={() => scrollTo("contact")}
             >
@@ -134,151 +191,16 @@ function App() {
           MAIN
       ========================================================= */}
 
-      <main>
+    <main>
 
-        {/* =======================================================
-            HERO
-        ======================================================= */}
+  {currentPage === "blog" ? (
 
-        <section
-          className="hero"
-          id="home"
-        >
+    <BlogPage onBack={openHome} />
 
-          <div className="hero-grid" />
+  ) : (
 
-          <div className="hero-glow glow-one" />
-          <div className="hero-glow glow-two" />
-
-
-          <div className="container hero-content">
-
-            {/* LEFT */}
-
-            <div className="hero-copy">
-
-              <div className="hero-kicker">
-
-                <span className="pulse-dot" />
-
-                AI • SOFTWARE • ARCHITECTURE
-
-              </div>
-
-
-              <h1>
-                Build software
-                <br />
-                <span>
-                  that thinks bigger.
-                </span>
-              </h1>
-
-
-              <p className="hero-description">
-
-                AISoluSoft builds practical AI solutions,
-                modern software architectures and developer
-                tools for the next generation of digital products.
-
-              </p>
-
-
-              <div className="hero-buttons">
-
-                <button
-                  className="button button-primary"
-                  onClick={() => scrollTo("featured")}
-                >
-                  Explore Products
-                  <ArrowRight size={18} />
-                </button>
-
-
-                <button
-                  className="button button-secondary"
-                  onClick={() => scrollTo("review")}
-                >
-                  Free Architecture Review
-                </button>
-
-              </div>
-
-
-              <div className="hero-trust">
-
-                <div>
-                  <CheckCircle size={16} />
-                  <span>.NET & Azure</span>
-                </div>
-
-                <div>
-                  <CheckCircle size={16} />
-                  <span>AI Engineering</span>
-                </div>
-
-                <div>
-                  <CheckCircle size={16} />
-                  <span>Cloud Architecture</span>
-                </div>
-
-              </div>
-
-            </div>
-
-
-            {/* AI VISUAL */}
-
-            <div className="ai-visual">
-
-              <div className="visual-orbit orbit-one" />
-              <div className="visual-orbit orbit-two" />
-              <div className="visual-orbit orbit-three" />
-
-
-              <div className="connection connection-one" />
-              <div className="connection connection-two" />
-              <div className="connection connection-three" />
-              <div className="connection connection-four" />
-
-
-              <div className="ai-node node-main">
-                <span className="ai-core-letter">
-                  AI
-                </span>
-              </div>
-
-
-              <div className="ai-node node-one">
-                <span>01</span>
-              </div>
-
-              <div className="ai-node node-two">
-                <span>API</span>
-              </div>
-
-              <div className="ai-node node-three">
-                <span>☁</span>
-              </div>
-
-              <div className="ai-node node-four">
-                <span>AI</span>
-              </div>
-
-
-              <div className="visual-label label-top">
-                AI ENGINE
-              </div>
-
-              <div className="visual-label label-bottom">
-                ARCHITECTURE / CODE / CLOUD
-              </div>
-
-            </div>
-
-          </div>
-
-        </section>
+    <>
+        <HeroBanner scrollTo={scrollTo} />
 
 
         {/* =======================================================
@@ -330,124 +252,106 @@ function App() {
           id="consulting"
         >
 
-          <div className="container">
+          <div className="container consulting-layout">
 
-            <div className="section-tag">
-              CONSULTING
+            <div className="consulting-intro">
+
+              <div className="section-tag">
+                Consulting
+              </div>
+
+
+              <h2 className="large-heading">
+                Engineering clarity
+                <br />
+                before engineering code.
+              </h2>
+
+
+              <p className="section-lead">
+                Practical technology consulting for companies
+                that want to use AI, cloud and modern software
+                architecture without adding unnecessary complexity.
+              </p>
+
             </div>
 
 
-            <h2 className="large-heading ">
-              Engineering clarity
-              <br />
-              before engineering code.
-            </h2>
+<div className="services-list">
+  {consultingServices.map((service, index) => {
+    const ServiceIcon = service.icon;
 
+    return (
+      <div className="service-card" key={service.id}>
+        <div className="service-card-top">
+          <span className="service-number">
+            {String(index + 1).padStart(2, "0")}
+          </span>
 
-            <p className="section-lead">
+          <div className="service-icon-wrap">
+            <ServiceIcon size={24} strokeWidth={1.8} />
+          </div>
 
-              Practical technology consulting for companies
-              that want to use AI, cloud and modern software
-              architecture without adding unnecessary complexity.
+          <div className="service-arrow">
+            →
+          </div>
+        </div>
 
-            </p>
+        <div className="service-copy">
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+        </div>
 
-
-            <div className="services-grid">
-
-              {/* SERVICE 1 */}
-
-              <div className="service-card">
-
-                <span>Consulting</span>
-
-                <div className="service-icon">
-                  AI
-                </div>
-
-                <h3>
-                  AI & Technology Consulting
-                </h3>
-
-                <p>
-                  Turn an AI idea into a practical architecture,
-                  implementation plan and technical roadmap.
-                </p>
-
-              </div>
-
-
-              {/* SERVICE 2 */}
-
-              <div className="service-card">
-
-                <span>Architecture</span>
-
-                <div className="service-icon">
-                  .NET
-                </div>
-
-                <h3>
-                  .NET & Azure Architecture
-                </h3>
-
-                <p>
-                  Review APIs, cloud infrastructure, microservices,
-                  security and deployment architecture.
-                </p>
-
-              </div>
-
-
-              {/* SERVICE 3 */}
-
-              <div className="service-card">
-
-                <span>Review</span>
-
-                <div className="service-icon">
-                  API
-                </div>
-
-                <h3>
-                  Architecture Review
-                </h3>
-
-                <p>
-                  Identify scalability, reliability and maintainability
-                  improvements before they become expensive problems.
-                </p>
-
-              </div>
-
-
-              {/* SERVICE 4 */}
-
-              <div className="service-card">
-
-                <span>Solution</span>
-
-                <div className="service-icon">
-                  CODE
-                </div>
-
-                <h3>
-                  Code & Solution Review
-                </h3>
-
-                <p>
-                  Independent technical feedback for important systems,
-                  implementation decisions and software designs.
-                </p>
-
-              </div>
-
-            </div>
+        <div className="service-glow" />
+      </div>
+    );
+  })}
+</div>
 
           </div>
 
         </section>
 
+
+
+<section className="review-section" id="review">
+  <div className="review-container">
+
+    <div className="review-heading">
+<span className="review-eyebrow">TECHNOLOGY EXPERIENCE</span>
+
+<h2>
+  Building solutions across
+  <span> modern technology</span>
+</h2>
+
+<p>
+  Combining AI, cloud architecture and software engineering
+  to turn complex technology challenges into practical solutions.
+</p>
+    </div>
+
+   <div className="client-track">
+
+  <div className="client-item">Enterprise AI</div>
+  <div className="client-item">Cloud Solutions</div>
+  <div className="client-item">.NET Engineering</div>
+  <div className="client-item">Azure Architecture</div>
+  <div className="client-item">Digital Platforms</div>
+  <div className="client-item">Connected Systems</div>
+
+  {/* Duplicate for seamless scrolling */}
+  <div className="client-item">Enterprise AI</div>
+  <div className="client-item">Cloud Solutions</div>
+  <div className="client-item">.NET Engineering</div>
+  <div className="client-item">Azure Architecture</div>
+  <div className="client-item">Digital Platforms</div>
+  <div className="client-item">Connected Systems</div>
+
+</div>
+
+  </div>
+</section>
 
         {/* =======================================================
             FREE ARCHITECTURE REVIEW
@@ -463,7 +367,7 @@ function App() {
             <div className="review-copy">
 
               <div className="section-tag">
-                FREE ARCHITECTURE REVIEW
+                Free architecture review
               </div>
 
 
@@ -566,7 +470,7 @@ function App() {
                 className="button button-primary"
               >
 
-                Request Free Review
+                Request free review
 
                 <ArrowRight size={18} />
 
@@ -593,7 +497,7 @@ function App() {
             <div>
 
               <div className="section-tag">
-                LET'S TALK
+                Let's talk
               </div>
 
 
@@ -627,14 +531,18 @@ function App() {
 
         </section>
 
-      </main>
+    </>
+
+  )}
+
+</main>
 
 
       {/* =========================================================
           FOOTER
       ========================================================= */}
 
-      <footer>
+      {/* <footer>
 
         <div className="container footer">
 
@@ -698,7 +606,224 @@ function App() {
 
         </div>
 
-      </footer>
+      </footer> */}
+
+
+
+<footer className="site-footer">
+
+  <div className="container">
+
+    <div className="footer-grid">
+
+      {/* BRAND */}
+
+      <div className="footer-about">
+
+        <div className="footer-brand">
+
+          <div className="brand-mark small">
+            <span>A</span>
+            <i />
+          </div>
+
+          <div>
+            <strong>AISoluSoft</strong>
+            <span>
+              AI • Software • Architecture
+            </span>
+          </div>
+
+        </div>
+
+        <p>
+          Practical AI, software engineering and architecture
+          for businesses building their next generation of
+          digital products.
+        </p>
+
+      </div>
+
+
+      {/* SOLUTIONS */}
+
+      <div className="footer-column">
+
+        <h4>Solutions</h4>
+
+        <button onClick={() => {
+          openHome();
+          setTimeout(() => scrollTo("consulting"), 50);
+        }}>
+          AI & Technology Consulting
+        </button>
+
+        <button onClick={() => {
+          openHome();
+          setTimeout(() => scrollTo("consulting"), 50);
+        }}>
+          .NET & Azure
+        </button>
+
+        <button onClick={() => {
+          openHome();
+          setTimeout(() => scrollTo("review"), 50);
+        }}>
+          Architecture Review
+        </button>
+
+        <button onClick={() => {
+          openHome();
+          setTimeout(() => scrollTo("review"), 50);
+        }}>
+          Code & Solution Review
+        </button>
+
+        <button onClick={() => {
+          openHome();
+          setTimeout(() => scrollTo("featured"), 50);
+        }}>
+          AI Software
+        </button>
+
+      </div>
+
+
+      {/* RESOURCES */}
+
+      <div className="footer-column">
+
+        <h4>Resources</h4>
+
+        <button onClick={openBlog}>
+          Blog
+        </button>
+
+        <button onClick={openBlog}>
+          AI Insights
+        </button>
+
+        <button onClick={openBlog}>
+          Architecture Guides
+        </button>
+
+        <button onClick={() => {
+          openHome();
+          setTimeout(() => scrollTo("featured"), 50);
+        }}>
+          Product Demos
+        </button>
+
+        <button onClick={() => {
+          openHome();
+          setTimeout(() => scrollTo("review"), 50);
+        }}>
+          Free Architecture Review
+        </button>
+
+      </div>
+
+
+      {/* COMPANY */}
+
+      <div className="footer-column">
+
+        <h4>Company</h4>
+
+        <button onClick={() => {
+          openHome();
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+        }}>
+          About AISoluSoft
+        </button>
+
+        <button onClick={() => scrollTo("contact")}>
+          Contact
+        </button>
+
+        <a href="mailto:info@aisolusoft.com">
+          Email us
+        </a>
+
+        <a href="#">
+          LinkedIn
+        </a>
+
+        <a href="#">
+          GitHub
+        </a>
+
+      </div>
+
+
+      {/* NEWSLETTER */}
+
+      <div className="footer-newsletter">
+
+        <h4>Stay in the loop</h4>
+
+        <p>
+          Practical insights about AI, software architecture
+          and modern engineering.
+        </p>
+
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            alert("Newsletter signup is ready to connect.");
+          }}
+        >
+
+          <input
+            type="email"
+            required
+            placeholder="Your email address"
+          />
+
+          <button type="submit">
+            Subscribe
+            <ArrowRight size={15} />
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+
+    {/* FOOTER BOTTOM */}
+
+    <div className="footer-bottom">
+
+      <span>
+        © {new Date().getFullYear()} AISoluSoft. All rights reserved.
+      </span>
+
+      <div>
+
+        <a href="#">
+          Privacy
+        </a>
+
+        <a href="#">
+          Terms
+        </a>
+
+        <a href="#">
+          Imprint
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>
 
     </div>
   );

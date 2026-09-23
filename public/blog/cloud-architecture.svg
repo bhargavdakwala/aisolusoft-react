@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f8fafc"></rect>
+  <rect x="70" y="70" width="1060" height="535" rx="35" fill="#ffffff" stroke="#e2e8f0"></rect>
+  <text x="100" y="145" font-family="Arial" font-size="52" font-weight="700" fill="#172554">Cloud Architecture</text>
+  <text x="100" y="195" font-family="Arial" font-size="25" fill="#64748b">Reliable and scalable cloud applications</text>
+
+  <path d="M470 390 C430 390 410 355 430 325 C445 300 475 295 500 305 C515 265 560 240 610 255 C645 265 665 295 665 325 C705 320 735 350 735 385 C735 425 700 445 665 445 H470 C430 445 405 425 405 395 C405 365 430 345 470 345Z" fill="#eff6ff" stroke="#3b82f6" stroke-width="5"></path>
+
+  <text x="570" y="385" text-anchor="middle" font-family="Arial" font-size="32" font-weight="700" fill="#1d4ed8">CLOUD</text>
+
+  <rect x="180" y="480" width="180" height="70" rx="15" fill="#f5f3ff"></rect>
+  <text x="270" y="525" text-anchor="middle" font-family="Arial" font-size="21" fill="#6d28d9">Applications</text>
+
+  <rect x="510" y="480" width="180" height="70" rx="15" fill="#f0fdf4"></rect>
+  <text x="600" y="525" text-anchor="middle" font-family="Arial" font-size="21" fill="#15803d">Services</text>
+
+  <rect x="840" y="480" width="180" height="70" rx="15" fill="#fff7ed"></rect>
+  <text x="930" y="525" text-anchor="middle" font-family="Arial" font-size="21" fill="#c2410c">Data</text>
+</svg>

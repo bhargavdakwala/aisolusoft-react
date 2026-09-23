@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f8fafc"></rect>
+  <rect x="70" y="70" width="1060" height="535" rx="35" fill="#ffffff" stroke="#e2e8f0"></rect>
+  <text x="100" y="145" font-family="Arial" font-size="52" font-weight="700" fill="#172554">Offline-First</text>
+  <text x="100" y="195" font-family="Arial" font-size="25" fill="#64748b">Applications that keep working without connectivity</text>
+
+  <rect x="420" y="270" width="360" height="230" rx="25" fill="#eff6ff" stroke="#3b82f6" stroke-width="5"></rect>
+  <rect x="455" y="305" width="290" height="145" rx="12" fill="#ffffff"></rect>
+
+  <circle cx="600" cy="375" r="42" fill="#f5f3ff"></circle>
+  <path d="M570 375 Q600 345 630 375" fill="none" stroke="#8b5cf6" stroke-width="8"></path>
+  <path d="M580 390 Q600 370 620 390" fill="none" stroke="#8b5cf6" stroke-width="8"></path>
+  <circle cx="600" cy="405" r="6" fill="#8b5cf6"></circle>
+
+  <text x="600" y="475" text-anchor="middle" font-family="Arial" font-size="23" font-weight="700" fill="#1d4ed8">LOCAL DATA</text>
+
+  <circle cx="280" cy="385" r="70" fill="#f0fdf4" stroke="#22c55e" stroke-width="4"></circle>
+  <text x="280" y="395" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#15803d">OFFLINE</text>
+
+  <circle cx="920" cy="385" r="70" fill="#fff7ed" stroke="#f97316" stroke-width="4"></circle>
+  <text x="920" y="395" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#c2410c">SYNC</text>
+
+  <path d="M350 385 H420" stroke="#94a3b8" stroke-width="5"></path>
+  <path d="M780 385 H850" stroke="#94a3b8" stroke-width="5"></path>
+</svg>

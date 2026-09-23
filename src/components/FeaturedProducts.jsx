@@ -10,13 +10,33 @@ import {
   Sparkles,
   Zap,
   Shield,
+  Radio,
+  CloudCog,
 } from "lucide-react";
 
 const featuredProducts = [
+  
+    {
+    id: "ops-bridge",
+    number: "01",
+    label: "Connected Operations",
+    title: "OpsBridge",
+    subtitle: "Reliable software for connected devices.",
+    description:
+      "A resilient edge operations platform designed for connected field devices, combining connectivity awareness, GPS, offline-first data, application health and automated software updates.",
+    features: [
+      "Offline-first edge application",
+      "Connectivity & GPS monitoring",
+      "Local data synchronization",
+      "Automated software updates",
+    ],
+    icon: Radio,
+    type: "ops-bridge",
+  },
   {
     id: "kill-switch",
-    number: "01",
-    label: "WINDOWS PRODUCTIVITY",
+    number: "02",
+    label: "Windows Productivity",
     title: "AI Kill Switch",
     subtitle: "Take control of your focus.",
     description:
@@ -33,8 +53,8 @@ const featuredProducts = [
 
   {
     id: "ai-recruiter",
-    number: "02",
-    label: "AI RECRUITMENT",
+    number: "03",
+    label: "AI Recruitment",
     title: "AI Recruiter",
     subtitle: "Find the right people faster.",
     description:
@@ -51,8 +71,8 @@ const featuredProducts = [
 
   {
     id: "energy-dashboard",
-    number: "03",
-    label: "ENERGY INTELLIGENCE",
+    number: "04",
+    label: "Energy Intelligence",
     title: "Personal Energy Dashboard",
     subtitle: "Understand where your energy goes.",
     description:
@@ -69,8 +89,8 @@ const featuredProducts = [
 
   {
     id: "ai-tools",
-    number: "04",
-    label: "AI SOFTWARE",
+    number: "05",
+    label: "AI Software",
     title: "AI Tools",
     subtitle: "Small tools. Real problems.",
     description:
@@ -84,6 +104,20 @@ const featuredProducts = [
     icon: Cpu,
     type: "tools",
   },
+
+  // Example placeholder — delete or replace when the next
+  // product is ready. Shows how a fifth entry slots in cleanly.
+  // {
+  //   id: "next-product",
+  //   number: "05",
+  //   label: "Coming Soon",
+  //   title: "Your Next Product",
+  //   subtitle: "One line describing the value.",
+  //   description: "A short paragraph describing what it does.",
+  //   features: ["Feature one", "Feature two", "Feature three"],
+  //   icon: Sparkles,
+  //   type: "tools",
+  // },
 ];
 
 function KillSwitchPreview() {
@@ -166,7 +200,6 @@ function KillSwitchPreview() {
   );
 }
 
-
 function RecruiterPreview() {
   return (
     <div className="product-screen">
@@ -244,8 +277,6 @@ function RecruiterPreview() {
     </div>
   );
 }
-
-
 function EnergyPreview() {
   return (
     <div className="product-screen">
@@ -327,8 +358,6 @@ function EnergyPreview() {
     </div>
   );
 }
-
-
 function ToolsPreview() {
   return (
     <div className="tools-visual">
@@ -356,6 +385,369 @@ function ToolsPreview() {
     </div>
   );
 }
+  function OpsBridgePreview() {
+  return (
+    <div className="ops-dashboard">
+
+      {/* SIDEBAR */}
+      <aside className="ops-sidebar">
+
+        <div className="ops-logo">
+          <Radio size={18} />
+          <span>OpsBridge</span>
+        </div>
+
+        <nav className="ops-menu">
+          <div className="ops-menu-item active">
+            <Network size={15} />
+            Dashboard
+          </div>
+
+          <div className="ops-menu-item">
+            <Cpu size={15} />
+            Devices
+          </div>
+
+          <div className="ops-menu-item">
+            <Code2 size={15} />
+            Applications
+          </div>
+
+          <div className="ops-menu-item">
+            <Zap size={15} />
+            Services
+          </div>
+
+          <div className="ops-menu-item">
+            <CloudCog size={15} />
+            Updates
+          </div>
+        </nav>
+
+      </aside>
+
+
+      {/* MAIN DASHBOARD */}
+      <div className="ops-dashboard-main">
+
+        {/* HEADER */}
+        <div className="ops-dashboard-header">
+
+          <div>
+            <small>DEVICE OPERATIONS</small>
+            <h3>Operations Dashboard</h3>
+          </div>
+
+          <div className="ops-online">
+            <i />
+            ONLINE
+          </div>
+
+        </div>
+
+
+        {/* TOP METRICS */}
+        <div className="ops-top-metrics">
+
+          <div className="ops-card">
+
+            <div className="ops-card-icon blue">
+              <Radio size={17} />
+            </div>
+
+            <div>
+              <small>DEVICE STATUS</small>
+              <strong>Connected</strong>
+              <span>Ready</span>
+            </div>
+
+          </div>
+
+
+          <div className="ops-card">
+
+            <div className="ops-card-icon green">
+              <Network size={17} />
+            </div>
+
+            <div>
+              <small>NETWORK</small>
+              <strong>LTE</strong>
+              <span>Connected</span>
+            </div>
+
+          </div>
+
+
+          <div className="ops-card">
+
+            <div className="ops-card-icon purple">
+              <Zap size={17} />
+            </div>
+
+            <div>
+              <small>SYNCHRONIZATION</small>
+              <strong>100%</strong>
+              <span>Up to date</span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        {/* MIDDLE AREA */}
+        <div className="ops-dashboard-grid">
+
+          {/* LOCATION */}
+          <div className="ops-panel location-panel">
+
+            <div className="ops-panel-header">
+              <div>
+                <small>LOCATION</small>
+                <strong>GPS Position</strong>
+              </div>
+
+              <span className="ops-live">
+                <i />
+                LIVE
+              </span>
+            </div>
+
+
+            <div className="ops-map">
+
+              <div className="map-grid" />
+
+              <div className="map-road road-one" />
+              <div className="map-road road-two" />
+              <div className="map-road road-three" />
+
+              <div className="map-pin">
+                <div>
+                  <Radio size={13} />
+                </div>
+              </div>
+
+              <span className="map-label">
+                Device location
+              </span>
+
+            </div>
+
+
+            <div className="location-footer">
+
+              <span>
+                <strong>GPS</strong>
+                Active
+              </span>
+
+              <span>
+                <strong>Signal</strong>
+                Strong
+              </span>
+
+              <span>
+                <strong>Accuracy</strong>
+                ±5 m
+              </span>
+
+            </div>
+
+          </div>
+
+
+          {/* SYSTEM HEALTH */}
+          <div className="ops-panel">
+
+            <div className="ops-panel-header">
+              <div>
+                <small>SYSTEM HEALTH</small>
+                <strong>Service Status</strong>
+              </div>
+
+              <CheckCircle
+                size={17}
+                className="health-icon"
+              />
+            </div>
+
+
+            <div className="ops-service-list">
+
+              <div className="ops-service-row">
+                <div>
+                  <i />
+                  <span>Connectivity Service</span>
+                </div>
+
+                <strong>RUNNING</strong>
+              </div>
+
+
+              <div className="ops-service-row">
+                <div>
+                  <i />
+                  <span>Location Service</span>
+                </div>
+
+                <strong>RUNNING</strong>
+              </div>
+
+
+              <div className="ops-service-row">
+                <div>
+                  <i />
+                  <span>Synchronization</span>
+                </div>
+
+                <strong>READY</strong>
+              </div>
+
+
+              <div className="ops-service-row">
+                <div>
+                  <i />
+                  <span>Update Service</span>
+                </div>
+
+                <strong>RUNNING</strong>
+              </div>
+
+            </div>
+
+
+            <div className="ops-health-score">
+
+              <div>
+                <small>OVERALL HEALTH</small>
+                <strong>98%</strong>
+              </div>
+
+              <div className="health-bar">
+                <span />
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        {/* APPLICATIONS */}
+        <div className="ops-panel applications-panel">
+
+          <div className="ops-panel-header">
+
+            <div>
+              <small>APPLICATION MONITORING</small>
+              <strong>Running Applications</strong>
+            </div>
+
+            <span className="application-count">
+              4 ACTIVE
+            </span>
+
+          </div>
+
+
+          <div className="application-grid">
+
+            <div className="application-item">
+
+              <div className="application-icon">
+                <Cpu size={15} />
+              </div>
+
+              <div>
+                <strong>Operations Client</strong>
+                <span>Running</span>
+              </div>
+
+              <i />
+
+            </div>
+
+
+            <div className="application-item">
+
+              <div className="application-icon">
+                <Network size={15} />
+              </div>
+
+              <div>
+                <strong>Connectivity Agent</strong>
+                <span>Running</span>
+              </div>
+
+              <i />
+
+            </div>
+
+
+            <div className="application-item">
+
+              <div className="application-icon">
+                <CloudCog size={15} />
+              </div>
+
+              <div>
+                <strong>Sync Agent</strong>
+                <span>Running</span>
+              </div>
+
+              <i />
+
+            </div>
+
+
+            <div className="application-item">
+
+              <div className="application-icon">
+                <Zap size={15} />
+              </div>
+
+              <div>
+                <strong>Update Manager</strong>
+                <span>Ready</span>
+              </div>
+
+              <i />
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        {/* FOOTER */}
+        <div className="ops-dashboard-footer">
+
+          <span>
+            Application version
+            <strong>Latest</strong>
+          </span>
+
+          <span>
+            Last synchronization
+            <strong>Just now</strong>
+          </span>
+
+          <span>
+            Device uptime
+            <strong>12h 42m</strong>
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+  );
+}
 
 
 export default function FeaturedProducts() {
@@ -367,6 +759,7 @@ export default function FeaturedProducts() {
 
   const product = featuredProducts[activeProduct];
   const Icon = product.icon;
+  const total = String(featuredProducts.length).padStart(2, "0");
 
   const goToProduct = (index, dir = "next") => {
     setDirection(dir);
@@ -430,7 +823,7 @@ export default function FeaturedProducts() {
 
             <div className="section-tag light-tag">
               <Sparkles size={14} />
-              FEATURED PRODUCTS
+              Featured products
             </div>
 
             <h2>
@@ -439,14 +832,12 @@ export default function FeaturedProducts() {
               built to be useful.
             </h2>
 
-          </div>
-
-          <p>
-            Explore AISoluSoft products built around
-            real-world productivity, recruitment,
-            software and energy problems.
-          </p>
-
+          </div>         
+      <p>
+        Explore AISoluSoft products and technology concepts
+        built around real-world AI, software, automation
+        and connected-device challenges.
+      </p>
         </div>
 
 
@@ -468,8 +859,7 @@ export default function FeaturedProducts() {
             <div className="featured-copy">
 
               <div className="product-number">
-                {product.number} / 0
-                {featuredProducts.length}
+                {product.number} / {total}
               </div>
 
               <div className="featured-label">
@@ -572,7 +962,9 @@ export default function FeaturedProducts() {
             {/* RIGHT */}
 
             <div className="featured-preview">
-
+             {product.type === "ops-bridge" && (
+                <OpsBridgePreview />
+              )}
               {product.type === "kill-switch" && (
                 <KillSwitchPreview />
               )}
@@ -588,7 +980,7 @@ export default function FeaturedProducts() {
               {product.type === "tools" && (
                 <ToolsPreview />
               )}
-
+       
             </div>
 
           </div>

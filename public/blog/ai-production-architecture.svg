@@ -1,0 +1,164 @@
+<svg width="1400" height="800" viewBox="0 0 1400 800" xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07111f"></stop>
+      <stop offset="55%" stop-color="#10244b"></stop>
+      <stop offset="100%" stop-color="#18233c"></stop>
+    </linearGradient>
+
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"></stop>
+      <stop offset="100%" stop-color="#2563eb"></stop>
+    </linearGradient>
+
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0d28f"></stop>
+      <stop offset="100%" stop-color="#b98735"></stop>
+    </linearGradient>
+
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="20" stdDeviation="25" flood-color="#000000" flood-opacity="0.35"></feDropShadow>
+    </filter>
+  </defs>
+
+
+  <!-- BACKGROUND -->
+
+  <rect width="1400" height="800" fill="url(#bg)"></rect>
+
+
+  <!-- GRID -->
+
+  <g opacity="0.12">
+
+    <path d="M0 100H1400"></path>
+    <path d="M0 200H1400"></path>
+    <path d="M0 300H1400"></path>
+    <path d="M0 400H1400"></path>
+    <path d="M0 500H1400"></path>
+    <path d="M0 600H1400"></path>
+    <path d="M0 700H1400"></path>
+
+    <path d="M100 0V800"></path>
+    <path d="M300 0V800"></path>
+    <path d="M500 0V800"></path>
+    <path d="M700 0V800"></path>
+    <path d="M900 0V800"></path>
+    <path d="M1100 0V800"></path>
+    <path d="M1300 0V800"></path>
+
+  </g>
+
+
+  <!-- GLOW -->
+
+  <circle cx="1080" cy="330" r="260" fill="#2563eb" opacity="0.12"></circle>
+
+  <circle cx="390" cy="550" r="230" fill="#c9a15a" opacity="0.08"></circle>
+
+
+  <!-- CONNECTION LINES -->
+
+  <g stroke="#60a5fa" stroke-width="3" opacity="0.45">
+
+    <path d="M700 390L390 230"></path>
+    <path d="M700 390L1050 210"></path>
+    <path d="M700 390L1090 560"></path>
+    <path d="M700 390L390 590"></path>
+
+  </g>
+
+
+  <!-- AI CORE -->
+
+  <g filter="url(#shadow)">
+
+    <rect x="585" y="275" width="230" height="230" rx="45" fill="#0d1a31" stroke="#60a5fa" stroke-width="2"></rect>
+
+    <circle cx="700" cy="390" r="70" fill="#2563eb" opacity="0.20"></circle>
+
+    <text x="700" y="405" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="55" font-weight="700">
+      AI
+    </text>
+
+  </g>
+
+
+  <!-- API NODE -->
+
+  <g filter="url(#shadow)">
+
+    <rect x="250" y="145" width="210" height="125" rx="22" fill="#0d1a31" stroke="#334b70"></rect>
+
+    <text x="280" y="190" fill="#94a3b8" font-family="Arial, sans-serif" font-size="15">
+      APPLICATION
+    </text>
+
+    <text x="280" y="225" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">
+      API Layer
+    </text>
+
+  </g>
+
+
+  <!-- CLOUD NODE -->
+
+  <g filter="url(#shadow)">
+
+    <rect x="940" y="145" width="210" height="125" rx="22" fill="#0d1a31" stroke="#334b70"></rect>
+
+    <text x="970" y="190" fill="#94a3b8" font-family="Arial, sans-serif" font-size="15">
+      INFRASTRUCTURE
+    </text>
+
+    <text x="970" y="225" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">
+      Cloud
+    </text>
+
+  </g>
+
+
+  <!-- DATA NODE -->
+
+  <g filter="url(#shadow)">
+
+    <rect x="250" y="530" width="210" height="125" rx="22" fill="#0d1a31" stroke="#334b70"></rect>
+
+    <text x="280" y="575" fill="#94a3b8" font-family="Arial, sans-serif" font-size="15">
+      INFORMATION
+    </text>
+
+    <text x="280" y="610" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">
+      Data
+    </text>
+
+  </g>
+
+
+  <!-- MONITORING NODE -->
+
+  <g filter="url(#shadow)">
+
+    <rect x="940" y="530" width="210" height="125" rx="22" fill="#0d1a31" stroke="#334b70"></rect>
+
+    <text x="970" y="575" fill="#94a3b8" font-family="Arial, sans-serif" font-size="15">
+      OPERATIONS
+    </text>
+
+    <text x="970" y="610" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">
+      Monitoring
+    </text>
+
+  </g>
+
+
+  <!-- SMALL LABEL -->
+
+  <rect x="580" y="550" width="240" height="48" rx="24" fill="#0b1426" stroke="#c9a15a" opacity="0.95"></rect>
+
+  <text x="700" y="580" text-anchor="middle" fill="url(#gold)" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2">
+    PRODUCTION AI
+  </text>
+
+</svg>
