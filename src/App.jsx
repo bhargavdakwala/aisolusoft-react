@@ -57,49 +57,32 @@ const consultingServices = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  // const [currentPage, setCurrentPage] = useState("home");
+  const [currentPage, setCurrentPage] = useState("home");
 
-  const getPageFromUrl = () => {
-  const path = window.location.pathname.replace(/\/+$/, "") || "/";
-
-  const routes = {
-    "/": "home",
-    "/about": "about",
-    "/projects": "projects",
-    "/blog": "blog",
-  };
-
-  return routes[path] || "home";
-};
-useEffect(() => {
-  const handlePopState = () => {
-    setCurrentPage(getPageFromUrl());
+  const openPage = (page) => {
+    setCurrentPage(page);
+    setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  window.addEventListener("popstate", handlePopState);
+  const openBlog = () => {
+  setCurrentPage("blog");
+  setMenuOpen(false);
 
-  return () => {
-    window.removeEventListener("popstate", handlePopState);
-  };
-}, []);
-const [currentPage, setCurrentPage] = useState(getPageFromUrl);
-
-const openPage = (page) => {
-  const routes = {
-    home: "/",
-    about: "/about",
-    projects: "/projects",
-    blog: "/blog",
-  };
-
-  window.history.pushState({}, "", routes[page] || "/");
-  setCurrentPage(page);
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
 };
 
-const openBlog = () => openPage("blog");
-const openHome = () => openPage("home");
+const openHome = () => {
+  setCurrentPage("home");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+};
 
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({
