@@ -180,7 +180,7 @@ export default function AboutMePage({ onBack }) {
       <section className="bd-section bd-projects" id="bd-projects"><div className="bd-shell">
         <div className="bd-heading"><span className="bd-kicker">04 / SELECTED WORK</span><h2>Projects & delivery highlights</h2><p>Examples of platforms and enterprise systems from my professional experience.</p></div>
         <div className="bd-project-grid">{projects.map((p,i)=><article className="bd-project-card" key={p.name}><span className="bd-project-number">0{i+1}</span><span className="bd-project-kind">{p.kind}</span><h3>{p.name}</h3><p>{p.description}</p><div className="bd-chips">{p.tags.map(t=><span key={t}>{t}</span>)}</div>{p.href&&<a href={p.href} target="_blank" rel="noreferrer">Visit project <ArrowRight size={15}/></a>}</article>)}</div>
-        <details className="bd-reference-details"><summary>Additional reference websites from earlier project work <span>View links</span></summary><div className="bd-reference-grid">{referenceProjects.map(([name,url])=><a key={url} href={url} target="_blank" rel="noreferrer">{name}<ExternalLink size={13}/></a>)}</div></details>
+        <details className="bd-reference-details" open><summary>Additional reference websites from earlier project work <span>View links</span></summary><div className="bd-reference-grid">{referenceProjects.map(([name,url])=><a key={url} href={url} target="_blank" rel="noreferrer">{name}<ExternalLink size={13}/></a>)}</div></details>
       </div></section>
 
       <section className="bd-section bd-credentials" id="bd-credentials"><div className="bd-shell bd-credentials-grid">
