@@ -4863,4 +4863,39 @@ footer {
     gap: 16px;
     animation-duration: 22s;
   }
+  
+}
+.navbar {
+  background: rgba(7, 13, 27, 0.94);
+  border-bottom: 1px solid rgba(120, 160, 210, 0.13);
+  backdrop-filter: blur(18px);
+}
+
+.nav-container {
+  min-height: 82px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links button {
+  color: #b7c5d9;
+  transition: color .2s ease;
+}
+
+.nav-links button:hover {
+  color: #49dff5;
+}
+
+.nav-review {
+  border: 1px solid rgba(73, 223, 245, .45);
+  color: #49dff5;
+  background: rgba(73, 223, 245, .08);
+  border-radius: 9px;
+}
+
+.nav-review:hover {
+  background: rgba(73, 223, 245, .16);
 }

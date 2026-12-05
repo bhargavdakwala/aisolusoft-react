@@ -1,0 +1,65 @@
+
+.a2s-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #38BDF8;
+  text-decoration: none;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 20;
+}
+
+.a2s-symbol {
+  width: 52px;
+  height: 52px;
+  color: #38BDF8;
+  flex-shrink: 0;
+}
+
+.a2s-logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.a2s-logo-text strong {
+  color: #38BDF8;
+  font-size: 32px;
+  font-weight: 850;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.a2s-logo-text small {
+  color: #38BDF8;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.a2s-logo-footer .a2s-symbol {
+  width: 45px;
+  height: 45px;
+}
+
+.a2s-logo-footer .a2s-logo-text strong {
+  font-size: 27px;
+}
+
+@media (max-width: 600px) {
+  .a2s-symbol {
+    width: 42px;
+    height: 42px;
+  }
+
+  .a2s-logo-text strong {
+    font-size: 27px;
+  }
+
+  .a2s-logo-text small {
+    font-size: 7px;
+    letter-spacing: 0.6px;
+  }
+}

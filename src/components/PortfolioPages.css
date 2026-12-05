@@ -1,0 +1,47 @@
+/* Additional styles for Projects and Achievements pages */
+.portfolio-page { background: #080d18; color: #f5f7fb; min-height: 70vh; }
+.portfolio-container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+.portfolio-hero { padding: 76px 0 68px; background: radial-gradient(ellipse at 82% 18%, rgba(52,117,255,.22), transparent 38%), linear-gradient(135deg,#0b1425,#080d18 65%); border-bottom: 1px solid rgba(255,255,255,.08); }
+.portfolio-back { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 9px 14px; background: transparent; color: #dce6f8; cursor: pointer; margin-bottom: 46px; }
+.portfolio-eyebrow { display: block; color: #72a8ff; font-size: 11px; font-weight: 800; letter-spacing: .16em; margin-bottom: 16px; }
+.portfolio-hero h1 { font-size: clamp(42px,7vw,76px); line-height: 1.04; letter-spacing: -.055em; max-width: 850px; margin: 0 0 22px; }
+.portfolio-hero h1 span { color: #79aaff; }
+.portfolio-hero > .portfolio-container > p { max-width: 720px; color: #aab8cd; font-size: 18px; line-height: 1.75; }
+.portfolio-hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.portfolio-hero-meta span { border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.045); border-radius: 999px; padding: 9px 13px; color: #cbd6e8; font-size: 12px; }
+.portfolio-projects { padding: 76px 0 84px; }
+.portfolio-section-heading { margin-bottom: 34px; }
+.portfolio-section-heading h2 { font-size: clamp(30px,4vw,46px); letter-spacing: -.04em; margin: 0 0 12px; }
+.portfolio-section-heading p { color: #9eacc1; line-height: 1.7; margin: 0; }
+.portfolio-project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.portfolio-project-card,.achievement-card,.capability-card { border: 1px solid rgba(255,255,255,.09); border-radius: 18px; background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); padding: 25px; }
+.portfolio-project-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.portfolio-project-number { color: #6ea3ff; font-size: 12px; font-weight: 800; }
+.portfolio-project-status { color: #b7c5d9; font-size: 11px; border: 1px solid rgba(255,255,255,.13); border-radius: 999px; padding: 6px 9px; }
+.portfolio-project-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; color: #8db7ff; background: rgba(64,126,255,.13); margin: 22px 0 17px; }
+.portfolio-project-category { color: #80aaff; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+.portfolio-project-card h3,.achievement-card h3,.capability-card h3 { font-size: 21px; margin: 9px 0 11px; }
+.portfolio-project-card p,.achievement-card p,.capability-card p { color: #a8b5c8; font-size: 14px; line-height: 1.7; }
+.portfolio-project-card ul { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 9px; }
+.portfolio-project-card li { color: #d0daea; font-size: 13px; }
+.portfolio-project-card li::before { content: "✓"; color: #79aaff; margin-right: 9px; }
+.portfolio-project-stack { border-top: 1px solid rgba(255,255,255,.09); padding-top: 15px; color: #8398b5; font-size: 12px; }
+.portfolio-note { margin-top: 24px; color: #8190a6; font-size: 12px; line-height: 1.6; }
+.achievement-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.achievement-card { min-height: 235px; }
+.achievement-card .portfolio-project-icon { margin-top: 0; }
+.achievement-metric { display: block; color: #8db7ff; font-size: 26px; letter-spacing: -.03em; margin-bottom: 4px; }
+.capabilities-section { padding: 20px 0 84px; }
+.capability-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.capability-card { display: flex; gap: 17px; align-items: flex-start; }
+.capability-card > svg { flex: 0 0 auto; color: #8db7ff; margin-top: 4px; }
+.capability-card h3 { margin-top: 0; font-size: 17px; }
+.capability-card p { margin-bottom: 0; }
+.portfolio-cta { padding: 38px 0; background: #101b2d; border-top: 1px solid rgba(255,255,255,.08); }
+.portfolio-cta .portfolio-container { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.portfolio-cta h2 { font-size: clamp(23px,3vw,34px); margin: 0; max-width: 650px; }
+.portfolio-cta a { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; padding: 13px 18px; border-radius: 999px; background: #6c9fff; color: #07101f; text-decoration: none; font-weight: 800; font-size: 13px; }
+.footer-personal-signature { color: #8797ad; font-size: 12px; margin-top: 12px; }
+.footer-personal-signature strong { color: #dce7f8; }
+@media (max-width: 850px) { .portfolio-project-grid { grid-template-columns: 1fr; } .achievement-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .portfolio-container { width: min(100% - 32px,1160px); } .portfolio-hero { padding: 48px 0; } .portfolio-back { margin-bottom: 34px; } .achievement-grid,.capability-grid { grid-template-columns: 1fr; } .portfolio-cta .portfolio-container { align-items: flex-start; flex-direction: column; } }

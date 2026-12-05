@@ -105,6 +105,25 @@ const featuredProducts = [
     type: "tools",
   },
 
+
+  {
+    id: "ai-paste-guard",
+    number: "06",
+    label: "AI Security",
+    title: "AI Paste Guard",
+    subtitle: "Protect sensitive data before it reaches AI tools.",
+    description:
+      "A Windows-based AI security project designed to inspect clipboard content before it is pasted into AI applications, using local ONNX inference and centrally managed agents.",
+    features: [
+      "Clipboard inspection workflow",
+      "Local ONNX model inference",
+      "Windows agent deployment",
+      "Central administration and kill switch",
+    ],
+    icon: Shield,
+    type: "paste-guard",
+  },
+
   // Example placeholder — delete or replace when the next
   // product is ready. Shows how a fifth entry slots in cleanly.
   // {
@@ -120,7 +139,7 @@ const featuredProducts = [
   // },
 ];
 
-function KillSwitchPreview() {
+function KillSwitchPreview({ title = "AI Kill Switch" }) {
   const apps = [
     "ChatGPT",
     "Claude",
@@ -140,7 +159,7 @@ function KillSwitchPreview() {
           <span />
         </div>
 
-        <strong>AI Kill Switch</strong>
+        <strong>{title}</strong>
 
         <div className="screen-active">
           <i />
@@ -965,8 +984,8 @@ export default function FeaturedProducts() {
              {product.type === "ops-bridge" && (
                 <OpsBridgePreview />
               )}
-              {product.type === "kill-switch" && (
-                <KillSwitchPreview />
+              {(product.type === "kill-switch" || product.type === "paste-guard") && (
+                <KillSwitchPreview title={product.title} />
               )}
 
               {product.type === "recruiter" && (

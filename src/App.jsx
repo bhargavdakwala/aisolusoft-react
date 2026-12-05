@@ -14,6 +14,15 @@ import "./App.css";
 import FeaturedProducts from "./components/FeaturedProducts";
 import HeroBanner from "./components/HeroBanner";
 import BlogPage from "./components/BlogPage";
+import ProjectsPage from "./components/ProjectsPage";
+import AboutMePage from "./components/AboutMePage";
+import "./components/PortfolioPages.css";
+
+// import A2SLogo from "./components/A2SLogo";
+// import "./components/A2SLogo.css";
+
+import A2SLogo from "./components/A2SLogo";
+import "./components/A2SLogo.css";
 
 const consultingServices = [
   {
@@ -49,6 +58,12 @@ const consultingServices = [
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState("home");
+
+  const openPage = (page) => {
+    setCurrentPage(page);
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const openBlog = () => {
   setCurrentPage("blog");
@@ -91,23 +106,9 @@ const openHome = () => {
 
           {/* BRAND */}
 
-          <div className="brand">
-            <div className="brand-mark">
-              <span>A</span>
-              <i />
-            </div>
-
-            <div className="brand-content">
-              <span className="brand-name">
-                AI<span>Solu</span>Soft
-              </span>
-
-              <span className="brand-tagline">
-                AI That Solves. Software That Scales.
-              </span>
-            </div>
-          </div>
-
+<div className="brand">
+  <A2SLogo />
+</div>
 
           {/* DESKTOP NAVIGATION */}
 
@@ -119,10 +120,20 @@ const openHome = () => {
             }
           >
 
+            <button onClick={openHome}>Home</button>
+
             <button
               onClick={() => scrollTo("featured")}
             >
               Products
+            </button>
+
+            <button onClick={() => openPage("projects")}>
+              Projects
+            </button>
+
+            <button onClick={() => openPage("about")}>
+              About Me
             </button>
 
             <button
@@ -194,11 +205,12 @@ const openHome = () => {
     <main>
 
   {currentPage === "blog" ? (
-
     <BlogPage onBack={openHome} />
-
+  ) : currentPage === "projects" ? (
+    <ProjectsPage onBack={openHome} />
+  ) : currentPage === "about" ? (
+    <AboutMePage onBack={openHome} />
   ) : (
-
     <>
         <HeroBanner scrollTo={scrollTo} />
 
@@ -518,7 +530,7 @@ const openHome = () => {
 
             <a
               className="contact-button"
-              href="mailto:info@aisolusoft.com"
+              href="mailto:bdakwala@gmail.com"
             >
 
               Contact AISoluSoft
@@ -577,10 +589,20 @@ const openHome = () => {
               Home
             </button>
 
+            <button onClick={openHome}>Home</button>
+
             <button
               onClick={() => scrollTo("featured")}
             >
               Products
+            </button>
+
+            <button onClick={() => openPage("projects")}>
+              Projects
+            </button>
+
+            <button onClick={() => openPage("about")}>
+              About Me
             </button>
 
             <button
@@ -620,26 +642,17 @@ const openHome = () => {
 
       <div className="footer-about">
 
-        <div className="footer-brand">
-
-          <div className="brand-mark small">
-            <span>A</span>
-            <i />
-          </div>
-
-          <div>
-            <strong>AISoluSoft</strong>
-            <span>
-              AI • Software • Architecture
-            </span>
-          </div>
-
-        </div>
+<div className="footer-brand">
+  <A2SLogo footer />
+</div>
 
         <p>
           Practical AI, software engineering and architecture
           for businesses building their next generation of
           digital products.
+        </p>
+        <p className="footer-personal-signature">
+          Built and led by <strong>Bhargav Dakwala</strong>
         </p>
 
       </div>
@@ -740,19 +753,22 @@ const openHome = () => {
           About AISoluSoft
         </button>
 
+        <button onClick={() => openPage("projects")}>All Projects</button>
+        <button onClick={() => openPage("about")}>About Me</button>
+
         <button onClick={() => scrollTo("contact")}>
           Contact
         </button>
 
-        <a href="mailto:info@aisolusoft.com">
+        <a href="mailto:bdakwala@gmail.com">
           Email us
         </a>
 
-        <a href="#">
+        <a href="https://www.linkedin.com/in/bhargavdakwala" target="_blank" rel="noreferrer">
           LinkedIn
         </a>
 
-        <a href="#">
+        <a href="https://github.com/bhargavdakwala" target="_blank" rel="noreferrer">
           GitHub
         </a>
 
